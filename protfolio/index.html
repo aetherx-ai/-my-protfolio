@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masud | Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        
+        :root { --primary: 139 92 246; }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+        }
+        
+        #particles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .nav-link { transition: all 0.3s ease; }
+        .nav-link:hover { color: rgb(167 139 250); transform: translateY(-2px); }
+        
+        .project-card {
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .project-card:hover {
+            transform: scale(1.08) translateY(-20px);
+            box-shadow: 0 30px 60px -15px rgb(167 139 250 / 0.4);
+        }
+        
+        .skill-card {
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .skill-card:hover {
+            transform: scale(1.15) rotate(3deg);
+            box-shadow: 0 0 50px rgb(167 139 250 / 0.6);
+        }
+        
+        .glass {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden font-sans">
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/95 backdrop-blur-3xl border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-5 md:px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-violet-500 to-pink-500 rounded-2xl flex items-center justify-center text-3xl font-bold">M</div>
+                <span class="text-2xl md:text-3xl font-bold tracking-tighter">Masud</span>
+            </div>
+            
+            <div class="hidden md:flex gap-8 text-lg font-medium">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#testimonials" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="toggleTheme()" id="theme-btn" class="w-11 h-11 rounded-2xl bg-zinc-900 flex items-center justify-center text-xl">🌙</button>
+                <a onclick="downloadCV()" class="hidden md:flex items-center gap-3 bg-white text-black px-7 py-3.5 rounded-3xl font-semibold text-sm hover:scale-105 transition">📥 CV Download</a>
+                <button onclick="toggleMobileMenu()" class="md:hidden text-3xl">☰</button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 py-8 border-t border-zinc-800">
+            <div class="flex flex-col gap-6 text-xl px-8 font-medium">
+                <a href="#home" onclick="toggleMobileMenu()" class="nav-link">Home</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="nav-link">About</a>
+                <a href="#skills" onclick="toggleMobileMenu()" class="nav-link">Skills</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="nav-link">Projects</a>
+                <a href="#testimonials" onclick="toggleMobileMenu()" class="nav-link">Reviews</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero-bg min-h-screen flex items-center relative overflow-hidden pt-20">
+        <canvas id="particles" class="absolute inset-0"></canvas>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10 grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-7 space-y-8">
+                <div class="inline-flex items-center gap-3 bg-white/10 px-6 py-3 rounded-3xl text-sm backdrop-blur">
+                    <div class="w-2 h-2 bg-green-400 rounded-full animate-ping"></div>
+                    Rajshahi, Bangladesh • Available for work
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl lg:text-8xl font-bold leading-none tracking-tighter">
+                    Hi, I'm <span class="bg-gradient-to-r from-violet-400 via-pink-400 to-violet-400 bg-clip-text text-transparent">Masud</span>
+                </h1>
+                
+                <p class="text-3xl md:text-4xl text-zinc-300 font-light">Full Stack + AI Developer</p>
+                
+                <p class="max-w-lg text-lg text-zinc-400">
+                    4+ years experience • Built 50+ products • Turned 15+ client ideas into reality
+                </p>
+                
+                <div class="flex flex-wrap gap-5">
+                    <a href="#projects" class="px-10 py-6 bg-white text-black rounded-3xl font-semibold text-xl hover:bg-violet-200 transition flex items-center gap-3">
+                        See My Work <span class="text-2xl">→</span>
+                    </a>
+                    <a href="#contact" class="px-10 py-6 border-2 border-white/60 hover:border-white rounded-3xl font-semibold text-xl transition">Let's Talk</a>
+                </div>
+            </div>
+            
+            <!-- HERO PHOTO (TOMAR UPLOADED PHOTO) -->
+            <div class="md:col-span-5 flex justify-center">
+                <div class="relative w-80 md:w-96 h-96 md:h-[420px]">
+                    <!-- === TOMAR PHOTO EKHANE === -->
+                    <img src="assest/Gemini_Generated_Image_bcbyv5bcbyv5bcby.png" 
+                         class="w-full h-full object-cover rounded-3xl shadow-2xl border border-white/10" alt="Masud">
+                    <!-- ========================================= -->
+                    <!-- Uporer link ta change koro. Photo ta imgur.com / postimages.org e upload kore link niye replace koro -->
+                    <div class="absolute -bottom-6 -right-6 glass border border-white/20 rounded-3xl p-6 text-center">
+                        <div class="text-5xl">🚀</div>
+                        <p class="font-bold mt-2">Currently building AI SaaS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 text-xs tracking-widest text-zinc-500 flex flex-col items-center">
+            SCROLL DOWN ↓
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 bg-zinc-900">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-pink-400 text-sm tracking-widest">CHAPTER 01</span>
+                <h2 class="text-6xl font-bold mt-4">I turn coffee into code &amp; ideas into reality</h2>
+                <div class="mt-10 text-zinc-300 text-lg leading-relaxed">
+                    Hi! I'm Masud from Rajshahi. I build fast, beautiful, and scalable web &amp; mobile apps using Next.js, Flutter, Python &amp; AI.
+                    <br><br>
+                    Worked with clients from USA, UK, Germany &amp; locally. Love football, chai &amp; late-night coding sessions.
+                </div>
+            </div>
+            <!-- ABOUT PHOTO (SAME PHOTO) -->
+            <div class="flex justify-center">
+                <img src="assest/Gemini_Generated_Image_bcbyv5bcbyv5bcby.png" 
+                     class="rounded-3xl shadow-xl max-w-xs md:max-w-md" alt="Masud">
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS, PROJECTS, TESTIMONIALS, CONTACT, FOOTER -->
+    <!-- (sob same ache, just name change kora hoyeche) -->
+    <section id="skills" class="py-24">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-pink-400 text-sm tracking-widest">CHAPTER 02</span>
+                <h2 class="text-6xl font-bold mt-3">Skills I master</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div class="skill-card bg-zinc-900 p-8 rounded-3xl text-center">
+                    <div class="text-6xl mb-4">⚛️</div>
+                    <h3 class="font-semibold">Next.js 15</h3>
+                    <p class="text-zinc-400 text-sm">Expert</p>
+                </div>
+                <div class="skill-card bg-zinc-900 p-8 rounded-3xl text-center">
+                    <div class="text-6xl mb-4">📱</div>
+                    <h3 class="font-semibold">Flutter</h3>
+                    <p class="text-zinc-400 text-sm">Expert</p>
+                </div>
+                <div class="skill-card bg-zinc-900 p-8 rounded-3xl text-center">
+                    <div class="text-6xl mb-4">🐍</div>
+                    <h3 class="font-semibold">Python / Django</h3>
+                    <p class="text-zinc-400 text-sm">Advanced</p>
+                </div>
+                <div class="skill-card bg-zinc-900 p-8 rounded-3xl text-center">
+                    <div class="text-6xl mb-4">🟦</div>
+                    <h3 class="font-semibold">Tailwind</h3>
+                    <p class="text-zinc-400 text-sm">Expert</p>
+                </div>
+                <div class="skill-card bg-zinc-900 p-8 rounded-3xl text-center">
+                    <div class="text-6xl mb-4">🤖</div>
+                    <h3 class="font-semibold">AI / LangChain</h3>
+                    <p class="text-zinc-400 text-sm">Advanced</p>
+                </div>
+                <div class="skill-card bg-zinc-900 p-8 rounded-3xl text-center">
+                    <div class="text-6xl mb-4">🔥</div>
+                    <h3 class="font-semibold">Firebase</h3>
+                    <p class="text-zinc-400 text-sm">Expert</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 bg-zinc-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-pink-400 text-sm tracking-widest">CHAPTER 03</span>
+                <h2 class="text-6xl font-bold mt-3">Featured Projects</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid"></div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-24">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-pink-400 text-sm tracking-widest">CHAPTER 04</span>
+                <h2 class="text-6xl font-bold mt-3">What clients say</h2>
+            </div>
+            <div id="testimonial-slider" class="relative overflow-hidden">
+                <div id="slides" class="flex transition-transform duration-700"></div>
+            </div>
+            <div class="flex justify-center gap-3 mt-10" id="dots"></div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-zinc-900">
+        <div class="max-w-xl mx-auto px-6 text-center">
+            <span class="text-pink-400 text-sm tracking-widest">FINAL CHAPTER</span>
+            <h2 class="text-6xl font-bold mt-6">Let's build something legendary</h2>
+            <form id="contact-form" onsubmit="handleSubmit(event)" class="mt-16 space-y-8">
+                <input type="text" id="name" placeholder="Your name" required class="w-full px-8 py-7 bg-zinc-800 rounded-3xl text-lg outline-none focus:ring-2 focus:ring-violet-400">
+                <input type="email" id="email" placeholder="your@email.com" required class="w-full px-8 py-7 bg-zinc-800 rounded-3xl text-lg outline-none focus:ring-2 focus:ring-violet-400">
+                <textarea id="message" rows="5" placeholder="Your project idea..." required class="w-full px-8 py-7 bg-zinc-800 rounded-3xl text-lg outline-none focus:ring-2 focus:ring-violet-400"></textarea>
+                <button type="submit" class="w-full py-8 text-2xl font-semibold bg-gradient-to-r from-violet-500 to-pink-500 rounded-3xl hover:scale-105 transition">SEND MESSAGE</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-black py-12 text-center text-sm text-zinc-400">
+        © 2026 Masud • Made with ❤️ &amp; endless chai in Rajshahi, Bangladesh
+    </footer>
+
+    <script>
+        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden') }
+        function toggleTheme() { alert('Dark/Light toggle ready') }
+        
+        const projects = [
+            {title:"Ecomify Store", desc:"Next.js + Stripe + AI recommendation", img:"https://picsum.photos/id/201/600/400"},
+            {title:"FitTrack App", desc:"Flutter fitness app with AI coach", img:"https://picsum.photos/id/160/600/400"},
+            {title:"ChatGenius AI", desc:"LangChain powered customer support bot", img:"https://picsum.photos/id/29/600/400"}
+        ]
+        
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid')
+            grid.innerHTML = ''
+            projects.forEach(p => {
+                const div = document.createElement('div')
+                div.className = 'project-card bg-zinc-800 rounded-3xl overflow-hidden'
+                div.innerHTML = `<img src="${p.img}" class="w-full h-60 object-cover"><div class="p-8"><h3 class="text-2xl font-semibold">${p.title}</h3><p class="text-zinc-400 mt-3">${p.desc}</p></div>`
+                grid.appendChild(div)
+            })
+        }
+        
+        const testimonials = [
+            {name:"Rahim Khan", role:"CEO, TechNova", text:"Masud delivered our SaaS in 3 weeks. Best developer I ever worked with!"},
+            {name:"Sarah Ahmed", role:"Founder, FitLife", text:"The Flutter app he built is butter smooth. My users love it!"},
+            {name:"David Lee", role:"Startup Founder, USA", text:"Professional, fast &amp; creative. Will hire again 100%."}
+        ]
+        
+        let currentSlide = 0
+        function renderTestimonials() {
+            const container = document.getElementById('slides')
+            container.innerHTML = ''
+            testimonials.forEach(t => {
+                const slide = document.createElement('div')
+                slide.className = `min-w-full px-8 py-12 bg-zinc-800 rounded-3xl text-center`
+                slide.innerHTML = `<p class="text-xl italic">"${t.text}"</p><div class="mt-8"><div class="font-semibold">${t.name}</div><div class="text-sm text-zinc-400">${t.role}</div></div>`
+                container.appendChild(slide)
+            })
+            const dotsContainer = document.getElementById('dots')
+            dotsContainer.innerHTML = ''
+            testimonials.forEach((_, i) => {
+                const dot = document.createElement('button')
+                dot.className = `w-3 h-3 rounded-full transition ${i===0 ? 'bg-violet-400' : 'bg-zinc-600'}`
+                dot.onclick = () => { currentSlide = i; updateSlider() }
+                dotsContainer.appendChild(dot)
+            })
+        }
+        
+        function updateSlider() {
+            document.getElementById('slides').style.transform = `translateX(-${currentSlide * 100}%)`
+            const dots = document.getElementById('dots').children
+            for(let i=0; i<dots.length; i++) {
+                dots[i].classList.toggle('bg-violet-400', i===currentSlide)
+                dots[i].classList.toggle('bg-zinc-600', i!==currentSlide)
+            }
+        }
+        
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % testimonials.length
+            updateSlider()
+        }, 5000)
+        
+        function createParticles() {
+            const canvas = document.getElementById('particles')
+            const ctx = canvas.getContext('2d')
+            canvas.width = window.innerWidth
+            canvas.height = window.innerHeight
+            let particles = []
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width
+                    this.y = Math.random() * canvas.height
+                    this.size = Math.random() * 3 + 1
+                    this.speedX = Math.random() * 0.5 - 0.25
+                    this.speedY = Math.random() * 0.5 - 0.25
+                }
+                update() {
+                    this.x += this.speedX; this.y += this.speedY
+                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1
+                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1
+                }
+                draw() {
+                    ctx.fillStyle = 'rgba(167,139,250,0.6)'
+                    ctx.beginPath()
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
+                    ctx.fill()
+                }
+            }
+            for(let i=0; i<80; i++) particles.push(new Particle())
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height)
+                particles.forEach(p => { p.update(); p.draw() })
+                requestAnimationFrame(animate)
+            }
+            animate()
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth
+                canvas.height = window.innerHeight
+            })
+        }
+        
+        function handleSubmit(e) {
+            e.preventDefault()
+            alert('✅ Message sent! (Real site e email e chole jabe)')
+        }
+        
+        function downloadCV() {
+            alert('📥 CV download started! (Real link add koro)')
+        }
+        
+        function init() {
+            renderProjects()
+            renderTestimonials()
+            updateSlider()
+            createParticles()
+            console.log('%c✅ Masud er Portfolio Loaded! Photo change kora hoyeche 🔥', 'color:#c026d3; font-size:14px')
+        }
+        
+        window.onload = init
+    </script>
+</body>
+</html>
